@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package api.proto;
+
+option go_package = "pkg/pb/v1;pb";
+
+message FooReq {
+  string name = 1;
+}
+
+message FooRes {
+  string hello = 1;
+}
+

@@ -1,0 +1,42 @@
+version: "3"
+
+silent: false
+
+tasks:
+  tools:
+    desc: Install proto gen binaries
+    run: once
+    env:
+      GOBIN:
+        sh: "echo `pwd`/bin"
+    cmds:
+      - go install github.com/bufbuild/buf/cmd/buf@latest
+      - go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+      - go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+      - go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@latest
+    sources: # run if changed
+      - Taskfile.yml
+    generates: # run if missing
+      - "bin/buf"
+      - "bin/protoc-gen-go"
+      - "bin/protoc-gen-go-grpc"
+      - "bin/protoc-gen-grpc-gateway"
+
+  lint:proto:
+    desc: Lint proto files
+    deps:
+      - tools
+    cmds:
+      - "{{ .TOOL_PROTOLINT }} lint -config_path=./.protolint.yml {{ .PROTO_SRC }}/*.proto"
+
+  generate:
+    desc: Generate proto models
+    deps:
+      - tools
+    cmds:
+      - bin/buf generate
+
+  default:
+    desc: Generate code
+    cmds:
+      - task: "generate"
