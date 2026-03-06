@@ -24,17 +24,17 @@ var File_dummy_example_service_proto protoreflect.FileDescriptor
 
 const file_dummy_example_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1bdummy_example_service.proto\x12\tapi.proto\x1a\x1cdummy_example_messages.proto26\n" +
-	"\aExample\x12+\n" +
-	"\x03Foo\x12\x11.api.proto.FooReq\x1a\x11.api.proto.FooResB\x0eZ\fpkg/pb/v1;pbb\x06proto3"
+	"\x1bdummy_example_service.proto\x12\tapi.proto\x1a\x1cdummy_example_messages.proto2<\n" +
+	"\aExample\x121\n" +
+	"\x05Hello\x12\x13.api.proto.HelloReq\x1a\x13.api.proto.HelloResB\x0eZ\fpkg/pb/v1;pbb\x06proto3"
 
 var file_dummy_example_service_proto_goTypes = []any{
-	(*FooReq)(nil), // 0: api.proto.FooReq
-	(*FooRes)(nil), // 1: api.proto.FooRes
+	(*HelloReq)(nil), // 0: api.proto.HelloReq
+	(*HelloRes)(nil), // 1: api.proto.HelloRes
 }
 var file_dummy_example_service_proto_depIdxs = []int32{
-	0, // 0: api.proto.Example.Foo:input_type -> api.proto.FooReq
-	1, // 1: api.proto.Example.Foo:output_type -> api.proto.FooRes
+	0, // 0: api.proto.Example.Hello:input_type -> api.proto.HelloReq
+	1, // 1: api.proto.Example.Hello:output_type -> api.proto.HelloRes
 	1, // [1:2] is the sub-list for method output_type
 	0, // [0:1] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

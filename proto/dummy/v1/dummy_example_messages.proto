@@ -4,11 +4,11 @@ package api.proto;
 
 option go_package = "pkg/pb/v1;pb";
 
-message FooReq {
+message HelloReq {
   string name = 1;
 }
 
-message FooRes {
+message HelloRes {
   string hello = 1;
 }
 

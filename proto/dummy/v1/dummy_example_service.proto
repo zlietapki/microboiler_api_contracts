@@ -7,5 +7,5 @@ option go_package = "pkg/pb/v1;pb";
 import "dummy_example_messages.proto";
 
 service Example {
-  rpc Foo (FooReq) returns (FooRes);
+  rpc Hello (HelloReq) returns (HelloRes);
 }

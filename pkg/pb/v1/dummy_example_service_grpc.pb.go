@@ -19,14 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Example_Foo_FullMethodName = "/api.proto.Example/Foo"
+	Example_Hello_FullMethodName = "/api.proto.Example/Hello"
 )
 
 // ExampleClient is the client API for Example service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ExampleClient interface {
-	Foo(ctx context.Context, in *FooReq, opts ...grpc.CallOption) (*FooRes, error)
+	Hello(ctx context.Context, in *HelloReq, opts ...grpc.CallOption) (*HelloRes, error)
 }
 
 type exampleClient struct {
@@ -37,10 +37,10 @@ func NewExampleClient(cc grpc.ClientConnInterface) ExampleClient {
 	return &exampleClient{cc}
 }
 
-func (c *exampleClient) Foo(ctx context.Context, in *FooReq, opts ...grpc.CallOption) (*FooRes, error) {
+func (c *exampleClient) Hello(ctx context.Context, in *HelloReq, opts ...grpc.CallOption) (*HelloRes, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FooRes)
-	err := c.cc.Invoke(ctx, Example_Foo_FullMethodName, in, out, cOpts...)
+	out := new(HelloRes)
+	err := c.cc.Invoke(ctx, Example_Hello_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +51,7 @@ func (c *exampleClient) Foo(ctx context.Context, in *FooReq, opts ...grpc.CallOp
 // All implementations must embed UnimplementedExampleServer
 // for forward compatibility.
 type ExampleServer interface {
-	Foo(context.Context, *FooReq) (*FooRes, error)
+	Hello(context.Context, *HelloReq) (*HelloRes, error)
 	mustEmbedUnimplementedExampleServer()
 }
 
@@ -62,8 +62,8 @@ type ExampleServer interface {
 // pointer dereference when methods are called.
 type UnimplementedExampleServer struct{}
 
-func (UnimplementedExampleServer) Foo(context.Context, *FooReq) (*FooRes, error) {
-	return nil, status.Error(codes.Unimplemented, "method Foo not implemented")
+func (UnimplementedExampleServer) Hello(context.Context, *HelloReq) (*HelloRes, error) {
+	return nil, status.Error(codes.Unimplemented, "method Hello not implemented")
 }
 func (UnimplementedExampleServer) mustEmbedUnimplementedExampleServer() {}
 func (UnimplementedExampleServer) testEmbeddedByValue()                 {}
@@ -86,20 +86,20 @@ func RegisterExampleServer(s grpc.ServiceRegistrar, srv ExampleServer) {
 	s.RegisterService(&Example_ServiceDesc, srv)
 }
 
-func _Example_Foo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(FooReq)
+func _Example_Hello_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HelloReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ExampleServer).Foo(ctx, in)
+		return srv.(ExampleServer).Hello(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Example_Foo_FullMethodName,
+		FullMethod: Example_Hello_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ExampleServer).Foo(ctx, req.(*FooReq))
+		return srv.(ExampleServer).Hello(ctx, req.(*HelloReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -112,8 +112,8 @@ var Example_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*ExampleServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "Foo",
-			Handler:    _Example_Foo_Handler,
+			MethodName: "Hello",
+			Handler:    _Example_Hello_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

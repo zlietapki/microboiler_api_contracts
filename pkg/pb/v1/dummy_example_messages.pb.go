@@ -21,27 +21,27 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type FooReq struct {
+type HelloReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *FooReq) Reset() {
-	*x = FooReq{}
+func (x *HelloReq) Reset() {
+	*x = HelloReq{}
 	mi := &file_dummy_example_messages_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *FooReq) String() string {
+func (x *HelloReq) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*FooReq) ProtoMessage() {}
+func (*HelloReq) ProtoMessage() {}
 
-func (x *FooReq) ProtoReflect() protoreflect.Message {
+func (x *HelloReq) ProtoReflect() protoreflect.Message {
 	mi := &file_dummy_example_messages_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -53,39 +53,39 @@ func (x *FooReq) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use FooReq.ProtoReflect.Descriptor instead.
-func (*FooReq) Descriptor() ([]byte, []int) {
+// Deprecated: Use HelloReq.ProtoReflect.Descriptor instead.
+func (*HelloReq) Descriptor() ([]byte, []int) {
 	return file_dummy_example_messages_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *FooReq) GetName() string {
+func (x *HelloReq) GetName() string {
 	if x != nil {
 		return x.Name
 	}
 	return ""
 }
 
-type FooRes struct {
+type HelloRes struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Hello         string                 `protobuf:"bytes,1,opt,name=hello,proto3" json:"hello,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *FooRes) Reset() {
-	*x = FooRes{}
+func (x *HelloRes) Reset() {
+	*x = HelloRes{}
 	mi := &file_dummy_example_messages_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *FooRes) String() string {
+func (x *HelloRes) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*FooRes) ProtoMessage() {}
+func (*HelloRes) ProtoMessage() {}
 
-func (x *FooRes) ProtoReflect() protoreflect.Message {
+func (x *HelloRes) ProtoReflect() protoreflect.Message {
 	mi := &file_dummy_example_messages_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -97,12 +97,12 @@ func (x *FooRes) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use FooRes.ProtoReflect.Descriptor instead.
-func (*FooRes) Descriptor() ([]byte, []int) {
+// Deprecated: Use HelloRes.ProtoReflect.Descriptor instead.
+func (*HelloRes) Descriptor() ([]byte, []int) {
 	return file_dummy_example_messages_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *FooRes) GetHello() string {
+func (x *HelloRes) GetHello() string {
 	if x != nil {
 		return x.Hello
 	}
@@ -113,10 +113,10 @@ var File_dummy_example_messages_proto protoreflect.FileDescriptor
 
 const file_dummy_example_messages_proto_rawDesc = "" +
 	"\n" +
-	"\x1cdummy_example_messages.proto\x12\tapi.proto\"\x1c\n" +
-	"\x06FooReq\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"\x1e\n" +
-	"\x06FooRes\x12\x14\n" +
+	"\x1cdummy_example_messages.proto\x12\tapi.proto\"\x1e\n" +
+	"\bHelloReq\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\" \n" +
+	"\bHelloRes\x12\x14\n" +
 	"\x05hello\x18\x01 \x01(\tR\x05helloB\x0eZ\fpkg/pb/v1;pbb\x06proto3"
 
 var (
@@ -133,8 +133,8 @@ func file_dummy_example_messages_proto_rawDescGZIP() []byte {
 
 var file_dummy_example_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_dummy_example_messages_proto_goTypes = []any{
-	(*FooReq)(nil), // 0: api.proto.FooReq
-	(*FooRes)(nil), // 1: api.proto.FooRes
+	(*HelloReq)(nil), // 0: api.proto.HelloReq
+	(*HelloRes)(nil), // 1: api.proto.HelloRes
 }
 var file_dummy_example_messages_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
